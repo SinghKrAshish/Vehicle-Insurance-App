@@ -1,0 +1,151 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="manage-container">
+  <div class="page-header">
+    <div class="logo">
+      <i class="fas fa-shield-alt logo-icon"></i>
+      <div class="logo-text">Star Vehicle Protect</div>
+    </div>
+    <h2>Manage Underwriters</h2>
+    <p>View, edit, delete, or register new underwriter accounts</p>
+
+    <!-- Register Underwriter Button -->
+    <button class="btn-add" (click)="showRegisterForm = !showRegisterForm">
+      <i class="fas fa-user-plus"></i>
+      {{ showRegisterForm ? 'Cancel' : 'Register Underwriter' }}
+    </button>
+  </div>
+
+  <div class="manage-content">
+    <!-- Success/Error Messages -->
+    <div *ngIf="successMessage" class="success-message">
+      <i class="fas fa-check-circle"></i>
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Register Underwriter Form -->
+    <div *ngIf="showRegisterForm" class="register-form">
+      <div class="form-header">
+        <h3>Register New Underwriter</h3>
+        <button class="btn-cancel" (click)="showRegisterForm=false">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="registerUnderwriter()" class="update-form-content">
+        <div class="form-group">
+          <label for="regName">Name</label>
+          <div class="input-container">
+            <i class="fas fa-user input-icon"></i>
+            <input id="regName" formControlName="name" type="text" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regDob">Date of Birth</label>
+          <div class="input-container">
+            <i class="fas fa-calendar input-icon"></i>
+            <input id="regDob" formControlName="dob" type="date" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regJoiningDate">Joining Date</label>
+          <div class="input-container">
+            <i class="fas fa-calendar-alt input-icon"></i>
+            <input id="regJoiningDate" formControlName="joiningDate" type="date" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <div class="input-container">
+            <i class="fas fa-user-circle input-icon"></i>
+            <input id="regUsername" formControlName="username" type="text" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="input-container">
+            <i class="fas fa-lock input-icon"></i>
+            <input id="regPassword" formControlName="password" type="password" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="registerForm.invalid" class="btn-primary">
+            <i class="fas fa-plus-circle"></i>
+            Create Underwriter
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Existing Underwriters Table -->
+    <div class="table-container">
+      <table class="underwriters-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>DOB</th>
+            <th>Joining Date</th>
+            <th>Username</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let uw of underwriters">
+            <td>{{ uw.underwriterId }}</td>
+            <td>{{ uw.name }}</td>
+            <td>{{ uw.dob }}</td>
+            <td>{{ uw.joiningDate }}</td>
+            <td>{{ uw.login.username }}</td>
+            <td class="actions">
+              <button class="btn-edit" (click)="selectUnderwriter(uw)">
+                <i class="fas fa-edit"></i>
+                Edit
+              </button>
+              <button class="btn-delete" (click)="deleteUnderwriter(uw.underwriterId!)">
+                <i class="fas fa-trash-alt"></i>
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="underwriters.length === 0" class="empty-state">
+      <i class="fas fa-users"></i>
+      <h3>No Underwriters Found</h3>
+      <p>There are no underwriters in the system yet.</p>
+    </div>
+
+    <!-- Update Form -->
+    <div *ngIf="selectedUnderwriter" class="update-form">
+      <div class="form-header">
+        <h3>Update Underwriter</h3>
+        <button class="btn-cancel" (click)="selectedUnderwriter=null">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form [formGroup]="updateForm" (ngSubmit)="updateUnderwriter()" class="update-form-content">
+        <!-- same inputs as before -->
+        ...
+      </form>
+    </div>
+
+    <div class="footer">
+      <p><a routerLink="/dashboard" class="back-link">← Back to Dashboard</a></p>
+      &copy; 2025 Star Vehicle Protect. All rights reserved.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="view-container">
+  <div class="page-header">
+    <div class="logo">
+      <i class="fas fa-shield-alt logo-icon"></i>
+      <div class="logo-text">Star Vehicle Protect</div>
+    </div>
+    <h2>View Underwriters</h2>
+    <p>Browse and search underwriter accounts</p>
+  </div>
+
+  <div class="view-content">
+    <div class="search-section">
+      <div class="search-box">
+        <div class="input-container">
+          <i class="fas fa-search input-icon"></i>
+          <input 
+            [formControl]="searchIdControl" 
+            type="text" 
+            placeholder="Enter Underwriter ID to search" 
+            class="form-input"
+          />
+        </div>
+        <div class="search-buttons">
+          <button (click)="search()" class="btn-primary">
+            <i class="fas fa-search"></i>
+            Search
+          </button>
+          <button (click)="fetchAll()" class="btn-secondary">
+            <i class="fas fa-refresh"></i>
+            Show All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i>
+      Loading underwriters...
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ error }}
+    </div>
+
+    <div *ngIf="!loading && underwriters.length > 0" class="table-container">
+      <table class="underwriters-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Date of Birth</th>
+            <th>Joining Date</th>
+            <th>Username</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of underwriters">
+            <td class="id-column">{{ u.underwriterId }}</td>
+            <td class="name-column">{{ u.name }}</td>
+            <td>{{ u.dob }}</td>
+            <td>{{ u.joiningDate }}</td>
+            <td class="username-column">{{ u.login?.username }}</td>
+            <td class="role-column">
+              <span class="role-badge" [class.role-admin]="u.login?.role === 'ADMIN'" 
+                    [class.role-underwriter]="u.login?.role === 'UNDERWRITER'">
+                {{ u.login?.role }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="results-info">
+        <i class="fas fa-info-circle"></i>
+        Showing {{ underwriters.length }} underwriter(s)
+      </div>
+    </div>
+
+    <div *ngIf="!loading && underwriters.length === 0 && !error" class="empty-state">
+      <i class="fas fa-users-slash"></i>
+      <h3>No Underwriters Found</h3>
+      <p>There are no underwriters matching your search criteria.</p>
+    </div>
+
+    <div class="footer">
+      <p><a routerLink="/dashboard" class="back-link">← Back to Dashboard</a></p>
+      &copy; 2025 Star Vehicle Protect. All rights reserved.
+    </div>
+  </div>
+</div>
