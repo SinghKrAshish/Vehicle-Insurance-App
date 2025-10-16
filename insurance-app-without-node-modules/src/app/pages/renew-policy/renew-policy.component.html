@@ -1,0 +1,135 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="renew-container">
+  <div class="page-header">
+    <div class="logo">
+      <i class="fas fa-shield-alt logo-icon"></i>
+      <div class="logo-text">Star Vehicle Protect</div>
+    </div>
+    <h2>Renew Vehicle Policy</h2>
+    <p>Search and renew insurance policies</p>
+  </div>
+
+  <div class="renew-content">
+    <form [formGroup]="searchForm" (ngSubmit)="searchPolicy()" class="search-form">
+      <div class="form-group">
+        <label for="policyId">Enter Policy ID</label>
+        <div class="input-container">
+          <i class="fas fa-search input-icon"></i>
+          <input 
+            id="policyId" 
+            formControlName="policyId" 
+            type="number" 
+            class="form-input"
+            placeholder="Enter policy ID to search"
+          />
+        </div>
+        <div *ngIf="searchForm.get('policyId')?.invalid && searchForm.get('policyId')?.touched" class="error">
+          <i class="fas fa-exclamation-circle"></i>
+          Policy ID is required
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="searchForm.invalid" class="submit-button">
+        <i class="fas fa-search"></i>
+        Search Policy
+      </button>
+    </form>
+
+    <div *ngIf="policy" class="policy-details">
+      <div class="details-header">
+        <h3>Policy Details</h3>
+        <div class="policy-badge">Active Policy</div>
+      </div>
+      
+      <div class="details-grid">
+        <div class="detail-item">
+          <i class="fas fa-car"></i>
+          <div>
+            <span class="detail-label">Vehicle Number</span>
+            <span class="detail-value">{{ policy.vehicleNo }}</span>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-user"></i>
+          <div>
+            <span class="detail-label">Customer Name</span>
+            <span class="detail-value">{{ policy.customerName }}</span>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-calendar-day"></i>
+          <div>
+            <span class="detail-label">Policy Start Date</span>
+            <span class="detail-value">{{ policy.fromDate }}</span>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-calendar-check"></i>
+          <div>
+            <span class="detail-label">Policy End Date</span>
+            <span class="detail-value">{{ policy.toDate }}</span>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-rupee-sign"></i>
+          <div>
+            <span class="detail-label">Premium Amount</span>
+            <span class="detail-value">₹{{ policy.premiumAmount }}</span>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-tag"></i>
+          <div>
+            <span class="detail-label">Vehicle Value</span>
+            <span class="detail-value">₹{{ policy.vehicleValue }}</span>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="policyForm" class="renewal-form">
+        <div class="form-group">
+          <label for="claimStatus">Claim Status in Current Policy</label>
+          <div class="input-container">
+            <i class="fas fa-file-medical input-icon"></i>
+            <select id="claimStatus" formControlName="claimStatus" class="form-input">
+              <option value="NO">No Claims Made</option>
+              <option value="YES">Claims Were Made</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" (click)="renewPolicy()" class="submit-button renew-btn">
+          <i class="fas fa-sync-alt"></i>
+          Renew Policy
+        </button>
+      </form>
+    </div>
+
+    <div *ngIf="!policy && searchForm.get('policyId')?.value && !errorMessage" class="empty-state">
+      <i class="fas fa-file-search"></i>
+      <h3>Policy Not Found</h3>
+      <p>Please check the Policy ID and try again.</p>
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      <i class="fas fa-check-circle"></i>
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <div class="footer">
+      <p><a routerLink="/dashboard" class="back-link">← Back to Dashboard</a></p>
+      &copy; 2025 Star Vehicle Protect. All rights reserved.
+    </div>
+  </div>
+</div>
